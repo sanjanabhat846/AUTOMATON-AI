@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SmartCall AI</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #2c5364);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .container {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 6px;
+            border: none;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: #00c853;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00b248;
+        }
+
+        .note {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>📞 SmartCall AI</h2>
+    <p>Talk to AI Customer Support</p>
+
+    <input type="text" id="phone" placeholder="Enter phone number (+91...)">
+
+    <button onclick="startCall()">🚀 Start Call</button>
+
+    <div class="note">
+        You will receive a call instantly after clicking.
+    </div>
+</div>
+
+<script>
+function startCall() {
+    let phone = document.getElementById("phone").value;
+
+    if (!phone) {
+        alert("Please enter phone number");
+        return;
+    }
+
+    fetch("/call_user", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            phone: phone
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert("📞 Calling you now...");
+    })
+    .catch(err => {
+        alert("Error connecting to server");
+    });
+}
+</script>
+
+</body>
+</html>

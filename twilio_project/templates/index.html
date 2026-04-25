@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AutomatonAI Store</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- 🔷 NAVBAR -->
+<div class="navbar">
+
+    <div class="logo">
+        <img src="{{ url_for('static', filename='logo.png') }}">
+        <span>AutomatonAI</span>
+    </div>
+
+    <input type="text" placeholder="Search products..." class="search">
+
+    <div class="nav-right">
+        <button onclick="toggleCart()">🛒 Cart (<span id="cart-count">0</span>)</button>
+        <button onclick="window.location.href='/help'">Help Center</button>
+    </div>
+
+</div>
+
+
+<!-- 🔷 PRODUCTS -->
+<div class="product-container">
+
+    <div class="card">
+        <img src="https://via.placeholder.com/200">
+        <h3>iPhone 14</h3>
+        <p>₹70000</p>
+        <button onclick="addToCart('iPhone 14',70000)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://via.placeholder.com/200">
+        <h3>Laptop</h3>
+        <p>₹80000</p>
+        <button onclick="addToCart('Laptop',80000)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://via.placeholder.com/200">
+        <h3>Headphones</h3>
+        <p>₹2000</p>
+        <button onclick="addToCart('Headphones',2000)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://via.placeholder.com/200">
+        <h3>Smart Watch</h3>
+        <p>₹3000</p>
+        <button onclick="addToCart('Smart Watch',3000)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://via.placeholder.com/200">
+        <h3>Nike Shoes</h3>

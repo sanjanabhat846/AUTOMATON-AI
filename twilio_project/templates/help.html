@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Help Center</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>📞 Help Center</h2>
+</div>
+
+<div style="padding:30px; text-align:center;">
+
+    <h2>Need Assistance?</h2>
+    <p>Talk to our AI support in your preferred language</p>
+
+    <button onclick="goSmartCall()">Call Support</button>
+
+<script>
+function goSmartCall() {
+    window.location.href = "/smartcall";
+}
+</script>
+
+</div>
+
+<script>
+function startCall() {
+    let phone = prompt("Enter phone (+91...)");
+
+    fetch("/call_user", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            phone: phone,
+            order_id: "101"
+        })
+    })
+    .then(res => res.json())
+    .then(() => {
+        alert("Calling you now 📞");
+    });
+}
+</script>
+
+</body>
+</html>
